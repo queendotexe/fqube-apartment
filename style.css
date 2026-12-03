@@ -1,0 +1,971 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #19382f;
+    --green-light: #294c40;
+    --gold: #c8a96b;
+    --cream: #f7f4ed;
+    --white: #ffffff;
+    --text: #292c28;
+    --muted: #777970;
+    --border: #e8e3d8;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.button-gold {
+    background: var(--gold);
+    color: #1e281f;
+}
+
+.button-gold:hover {
+    background: #dfc58e;
+}
+
+.button-dark {
+    background: var(--green);
+    color: var(--white);
+}
+
+.button-dark:hover {
+    background: var(--green-light);
+}
+
+.button-outline {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: var(--white);
+}
+
+.button-outline:hover {
+    background: var(--white);
+    color: var(--green);
+}
+
+.full-button {
+    display: block;
+    width: 100%;
+}
+
+
+/* =========================
+   2. NAVIGATION
+========================= */
+
+.navbar {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    color: var(--green);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #555950;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    background: var(--green);
+    color: var(--white);
+    padding: 11px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-button:hover {
+    background: var(--green-light);
+}
+
+
+/* =========================
+   3. HERO
+========================= */
+
+
+.hero {
+    position: relative;
+    min-height: 600px;
+    background: var(--green);
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        90deg,
+        rgba(13, 29, 23, 0.82),
+        rgba(13, 29, 23, 0.30)
+    );
+}
+
+
+.hero-content {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 750px;
+    margin-bottom: 24px;
+}
+
+.hero-description {
+    max-width: 560px;
+    color: #eeeae2;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons,
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+
+/* =========================
+   4. INTRODUCTION
+========================= */
+
+.intro {
+    max-width: 850px;
+    text-align: center;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.intro > p:last-child {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--muted);
+}
+
+
+/* =========================
+   5. APARTMENT CARDS
+========================= */
+
+.apartments {
+    background: var(--cream);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.property-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.property-image {
+    height: 300px;
+    position: relative;
+    background: #e8e2d6;
+    overflow: hidden;
+}
+
+
+.property-image video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #e8e2d6;
+}
+
+
+.property-card:hover .property-image img {
+    transform: scale(1.04);
+}
+
+.property-tag {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    background: var(--gold);
+    color: #20261f;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.property-info {
+    padding: 28px;
+}
+
+.property-type {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.property-info > p:not(.property-type):not(.price):not(.property-address) {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.property-address {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 24px;
+}
+
+.property-bottom {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.price {
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.price span {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.unit-count {
+    background: var(--cream);
+    color: var(--green);
+    font-size: 12px;
+    padding: 7px 12px;
+    white-space: nowrap;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: #9b7a3d;
+}
+
+
+/* =========================
+   6. AMENITIES
+========================= */
+
+.amenities {
+    background: var(--white);
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.amenity-card {
+    padding: 30px 24px;
+    border: 1px solid var(--border);
+    background: #fff;
+    transition: border-color 0.25s ease;
+}
+
+.amenity-card:hover {
+    border-color: var(--gold);
+}
+
+.amenity-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.amenity-card h3 {
+    font-size: 18px;
+}
+
+.amenity-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================
+   7. LOCATIONS AND MAPS
+========================= */
+
+.locations {
+    background: var(--cream);
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.location-card {
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    min-width: 0;
+}
+
+.location-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.location-card iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
+}
+
+
+/* =========================
+   8. CONTACT
+========================= */
+
+.contact {
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 800px;
+}
+
+.contact h2 {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.contact-content > p:not(.eyebrow):not(.contact-email) {
+    color: #e0e5df;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.contact-buttons {
+    justify-content: center;
+}
+
+.contact-email {
+    color: #e8d4a8;
+    font-size: 14px;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   9. FOOTER
+========================= */
+
+.footer {
+    background: #10271f;
+    color: var(--white);
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer .logo {
+    color: var(--white);
+}
+
+.footer p {
+    color: #c4ccc5;
+    font-size: 12px;
+}
+
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+/* Prevent accidental horizontal scrolling */
+html {
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Make buttons comfortable to tap */
+.button,
+.nav-button {
+    min-height: 44px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Smooth anchor navigation beneath sticky header */
+section,
+[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* =========================
+   TABLETS
+   601px – 1023px
+========================= */
+
+@media (min-width: 601px) and (max-width: 1023px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    /* Navigation */
+    .nav-content {
+        min-height: auto;
+        padding-top: 18px;
+        padding-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 24px;
+    }
+
+    .nav-links a {
+        padding: 5px 0;
+    }
+
+    /* Hero video */
+    .hero,
+    .hero-overlay {
+        min-height: 520px;
+    }
+
+    .hero-content {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 6vw, 58px);
+        max-width: 650px;
+    }
+
+    .hero-description {
+        max-width: 520px;
+    }
+
+    /* Property cards */
+    .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .property-image {
+        height: 230px;
+    }
+
+    .property-info {
+        padding: 20px;
+    }
+
+    .property-info h3 {
+        font-size: 20px;
+    }
+
+    .property-bottom {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    /* Amenities */
+    .amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* Maps */
+    .location-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .location-card {
+        padding: 18px;
+    }
+
+    .location-card iframe {
+        height: 260px;
+    }
+}
+
+
+/* =========================
+   PHONES
+   600px AND BELOW
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .section-padding {
+        padding: 55px 0;
+    }
+
+    h2 {
+        font-size: 31px;
+    }
+
+    /* Navigation */
+    .nav-content {
+        min-height: auto;
+        padding-top: 14px;
+        padding-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+        padding: 3px 0;
+    }
+
+    /* Hero video */
+    .hero,
+    .hero-overlay {
+        min-height: 500px;
+    }
+
+    .hero-video {
+        object-position: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(13, 29, 23, 0.82),
+            rgba(13, 29, 23, 0.45)
+        );
+    }
+
+    .hero-content {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .hero h1 {
+        font-size: clamp(35px, 9vw, 45px);
+        line-height: 1.15;
+        margin-bottom: 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .hero-buttons,
+    .contact-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-buttons .button,
+    .contact-buttons .button {
+        width: 100%;
+    }
+
+    /* Introduction */
+    .intro {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .intro > p:last-child {
+        font-size: 14px;
+    }
+
+    /* Property cards */
+    .property-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .property-card {
+        width: 100%;
+    }
+
+    .property-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .property-image img,
+    .property-image video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .property-info {
+        padding: 20px;
+    }
+
+    .property-info h3 {
+        font-size: 21px;
+    }
+
+    .property-info > p:not(.property-type):not(.price):not(.property-address) {
+        font-size: 14px;
+    }
+
+    .property-bottom {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .price {
+        font-size: 19px;
+    }
+
+    .property-address {
+        overflow-wrap: anywhere;
+    }
+
+    /* Amenities */
+    .amenities-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .amenity-card {
+        padding: 22px;
+    }
+
+    .amenity-card h3 {
+        font-size: 18px;
+    }
+
+    /* Maps */
+    .location-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .location-card {
+        padding: 18px;
+    }
+
+    .location-card iframe {
+        width: 100%;
+        height: 280px;
+    }
+
+    /* Contact */
+    .contact h2 {
+        font-size: 33px;
+    }
+
+    .contact-content > p:not(.eyebrow):not(.contact-email) {
+        font-size: 14px;
+    }
+
+    .contact-email {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .footer p {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* =========================
+   SMALL PHONES
+   360px AND BELOW
+========================= */
+
+@media (max-width: 360px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .nav-content {
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-button {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    .nav-links {
+        gap: 8px 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .property-info {
+        padding: 16px;
+    }
+
+    .property-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .location-card {
+        padding: 14px;
+    }
+
+    .location-card iframe {
+        height: 240px;
+    }
+}
+
