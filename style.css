@@ -998,8 +998,6 @@ section,
 
 @media (max-width: 360px) {
 
-    {
-
     .container {
         width: 94%;
     }
@@ -1049,7 +1047,6 @@ section,
     .location-card iframe {
         height: 240px;
     }
-}
 
     .hero h1 {
         font-size: 34px;
